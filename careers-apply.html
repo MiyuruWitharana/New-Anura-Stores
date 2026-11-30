@@ -10,9 +10,193 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <!-- html2pdf Library for Direct PDF Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
     <style>
         .app-page { display: none; }
         .app-page.active-page { display: block; }
+
+        /* Document Preview & Print Styling */
+        .printable-wrap {
+            margin-top: 20px;
+        }
+        .print-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            color: #111;
+        }
+        .verified-banner {
+            color: #15803d;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .print-toolbar-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-download-pdf {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .btn-download-pdf:hover {
+            background: #b91c1c;
+        }
+
+        /* A4 Sheet Design */
+        .doc-sheet {
+            background: #ffffff;
+            color: #1a1a1a;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 24px auto;
+            padding: 36px 40px;
+            border-radius: 8px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+            border: 1px solid #d1d5db;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            box-sizing: border-box;
+        }
+        .doc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #111827;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+        .doc-brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: 0.5px;
+        }
+        .doc-sub {
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin-top: 4px;
+        }
+        .doc-meta {
+            text-align: right;
+            font-size: 0.82rem;
+            color: #374151;
+            line-height: 1.5;
+        }
+        .doc-section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            background: #f3f4f6;
+            color: #111827;
+            padding: 8px 12px;
+            border-left: 4px solid #b45309;
+            margin-bottom: 14px;
+        }
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+        }
+        .doc-table th, .doc-table td {
+            border: 1px solid #d1d5db;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .doc-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+            width: 22%;
+        }
+        .doc-table td {
+            color: #111827;
+            width: 28%;
+        }
+        .doc-multiline {
+            white-space: pre-line;
+            min-height: 60px;
+        }
+        .doc-declaration {
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
+            padding: 14px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #374151;
+            margin-top: 16px;
+        }
+        .doc-sign-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px dashed #9ca3af;
+            font-size: 0.85rem;
+        }
+        .doc-footer-note {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: #6b7280;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 10px;
+            margin-top: 24px;
+        }
+
+        /* Print Rules */
+        @media print {
+            body {
+                background: #fff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print, nav, header, footer, .social-float-container, .scroll-progress-container, .subpage-top-nav {
+                display: none !important;
+            }
+            .subpage-main, .container, .printable-wrap {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .doc-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 12mm 15mm !important;
+                max-width: 100% !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .doc-sheet:last-of-type {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            .page-break-spacer {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 
@@ -252,15 +436,18 @@
                 </div>
             </form>
 
-            <!-- 2-PAGE PRINT-READY APPLICATION DOCUMENT VIEW -->
+            <!-- 2-PAGE PRINT & DOWNLOAD READY APPLICATION DOCUMENT VIEW -->
             <div id="printable-application-wrap" class="printable-wrap" style="display:none;">
                 <div class="print-toolbar no-print">
                     <div class="verified-banner">
                         <i class="fas fa-check-circle"></i> WhatsApp OTP Verified · Application Document Ready
                     </div>
                     <div class="print-toolbar-btns">
+                        <button type="button" id="download-pdf-btn" class="btn-download-pdf">
+                            <i class="fas fa-file-pdf"></i> Download PDF (2 Pages)
+                        </button>
                         <button type="button" onclick="window.print()" class="btn-primary">
-                            <i class="fas fa-print"></i> Print / Save as PDF (2 Pages)
+                            <i class="fas fa-print"></i> Print Application
                         </button>
                         <button type="button" id="edit-app-btn" class="back-home-btn">
                             <i class="fas fa-edit"></i> Edit Application
@@ -268,79 +455,82 @@
                     </div>
                 </div>
 
-                <!-- SHEET 1 (PAGE 1 OF DOCUMENT) -->
-                <article class="doc-sheet">
-                    <div class="doc-header">
-                        <div>
-                            <div class="doc-brand">NEW ANURA STORES (PVT) LTD</div>
-                            <div class="doc-sub">Mawarala, Matara District, Sri Lanka · Employment Application Form</div>
+                <!-- PDF EXPORT CONTAINER -->
+                <div id="pdf-export-area">
+                    <!-- SHEET 1 (PAGE 1 OF DOCUMENT) -->
+                    <article class="doc-sheet">
+                        <div class="doc-header">
+                            <div>
+                                <div class="doc-brand">NEW ANURA STORES (PVT) LTD</div>
+                                <div class="doc-sub">Mawarala, Matara District, Sri Lanka · Employment Application Form</div>
+                            </div>
+                            <div class="doc-meta">
+                                <div><strong>Ref:</strong> <span id="doc-ref-1"></span></div>
+                                <div><strong>Date:</strong> <span id="doc-date-1"></span></div>
+                                <div><strong>Page:</strong> 1 of 2</div>
+                            </div>
                         </div>
-                        <div class="doc-meta">
-                            <div><strong>Ref:</strong> <span id="doc-ref-1"></span></div>
-                            <div><strong>Date:</strong> <span id="doc-date-1"></span></div>
-                            <div><strong>Page:</strong> 1 of 2</div>
+
+                        <h3 class="doc-section-title">Part I — Personal & Contact Particulars</h3>
+                        <table class="doc-table">
+                            <tbody>
+                                <tr><th>Full Name</th><td id="d-fullName"></td><th>NIC Number</th><td id="d-nicNo"></td></tr>
+                                <tr><th>Date of Birth</th><td id="d-dob"></td><th>Gender / Status</th><td id="d-genderStatus"></td></tr>
+                                <tr><th>WhatsApp No</th><td id="d-whatsappNo"></td><th>Alt. Phone</th><td id="d-phoneNo"></td></tr>
+                                <tr><th>Email</th><td colspan="3" id="d-emailAddr"></td></tr>
+                                <tr><th>Permanent Address</th><td colspan="3" id="d-permAddress"></td></tr>
+                                <tr><th>Current Address</th><td colspan="3" id="d-currAddress"></td></tr>
+                                <tr><th>Emergency Contact</th><td id="d-emergencyName"></td><th>Emergency Phone</th><td id="d-emergencyPhone"></td></tr>
+                            </tbody>
+                        </table>
+
+                        <div class="doc-footer-note">
+                            <span>Verified via Applicant WhatsApp OTP</span>
+                            <span>NEW ANURA STORES (Pvt) Ltd · Page 1 of 2</span>
                         </div>
-                    </div>
+                    </article>
 
-                    <h3 class="doc-section-title">Part I — Personal & Contact Particulars</h3>
-                    <table class="doc-table">
-                        <tbody>
-                            <tr><th>Full Name</th><td id="d-fullName"></td><th>NIC Number</th><td id="d-nicNo"></td></tr>
-                            <tr><th>Date of Birth</th><td id="d-dob"></td><th>Gender / Status</th><td id="d-genderStatus"></td></tr>
-                            <tr><th>WhatsApp No</th><td id="d-whatsappNo"></td><th>Alt. Phone</th><td id="d-phoneNo"></td></tr>
-                            <tr><th>Email</th><td colspan="3" id="d-emailAddr"></td></tr>
-                            <tr><th>Permanent Address</th><td colspan="3" id="d-permAddress"></td></tr>
-                            <tr><th>Current Address</th><td colspan="3" id="d-currAddress"></td></tr>
-                            <tr><th>Emergency Contact</th><td id="d-emergencyName"></td><th>Emergency Phone</th><td id="d-emergencyPhone"></td></tr>
-                        </tbody>
-                    </table>
+                    <div class="page-break-spacer html2pdf__page-break"></div>
 
-                    <div class="doc-footer-note">
-                        <span>Verified via Applicant WhatsApp OTP</span>
-                        <span>NEW ANURA STORES (Pvt) Ltd · Page 1 of 2</span>
-                    </div>
-                </article>
-
-                <div class="page-break-spacer"></div>
-
-                <!-- SHEET 2 (PAGE 2 OF DOCUMENT) -->
-                <article class="doc-sheet">
-                    <div class="doc-header">
-                        <div>
-                            <div class="doc-brand">NEW ANURA STORES (PVT) LTD</div>
-                            <div class="doc-sub">Employment Application Form · Continuation & Declaration</div>
+                    <!-- SHEET 2 (PAGE 2 OF DOCUMENT) -->
+                    <article class="doc-sheet">
+                        <div class="doc-header">
+                            <div>
+                                <div class="doc-brand">NEW ANURA STORES (PVT) LTD</div>
+                                <div class="doc-sub">Employment Application Form · Continuation & Declaration</div>
+                            </div>
+                            <div class="doc-meta">
+                                <div><strong>Ref:</strong> <span id="doc-ref-2"></span></div>
+                                <div><strong>Applicant:</strong> <span id="doc-name-2"></span></div>
+                                <div><strong>Page:</strong> 2 of 2</div>
+                            </div>
                         </div>
-                        <div class="doc-meta">
-                            <div><strong>Ref:</strong> <span id="doc-ref-2"></span></div>
-                            <div><strong>Applicant:</strong> <span id="doc-name-2"></span></div>
-                            <div><strong>Page:</strong> 2 of 2</div>
+
+                        <h3 class="doc-section-title">Part II — Position, Qualifications & Experience</h3>
+                        <table class="doc-table">
+                            <tbody>
+                                <tr><th>Position Applied</th><td id="d-positionApplied"></td><th>Availability</th><td id="d-availability"></td></tr>
+                                <tr><th>Education</th><td id="d-education"></td><th>Expected Salary</th><td id="d-expectedSalary"></td></tr>
+                                <tr><th>Skills & Languages</th><td colspan="3" id="d-skillsLanguages"></td></tr>
+                                <tr><th>Work Experience</th><td colspan="3" class="doc-multiline" id="d-workExperience"></td></tr>
+                                <tr><th>Referee Details</th><td colspan="3" id="d-refereeInfo"></td></tr>
+                            </tbody>
+                        </table>
+
+                        <div class="doc-declaration">
+                            <strong>Applicant Declaration:</strong> I declare that the particulars furnished in this 2-page application are complete and correct.
+                            <div class="doc-sign-row">
+                                <div><strong>Verified WhatsApp:</strong> <span id="d-otpVerifiedBadge"></span></div>
+                                <div><strong>Applicant Signature / Name:</strong> <span id="d-signName"></span></div>
+                            </div>
                         </div>
-                    </div>
 
-                    <h3 class="doc-section-title">Part II — Position, Qualifications & Experience</h3>
-                    <table class="doc-table">
-                        <tbody>
-                            <tr><th>Position Applied</th><td id="d-positionApplied"></td><th>Availability</th><td id="d-availability"></td></tr>
-                            <tr><th>Education</th><td id="d-education"></td><th>Expected Salary</th><td id="d-expectedSalary"></td></tr>
-                            <tr><th>Skills & Languages</th><td colspan="3" id="d-skillsLanguages"></td></tr>
-                            <tr><th>Work Experience</th><td colspan="3" class="doc-multiline" id="d-workExperience"></td></tr>
-                            <tr><th>Referee Details</th><td colspan="3" id="d-refereeInfo"></td></tr>
-                        </tbody>
-                    </table>
-
-                    <div class="doc-declaration">
-                        <strong>Applicant Declaration:</strong> I declare that the particulars furnished in this 2-page application are complete and correct.
-                        <div class="doc-sign-row">
-                            <div><strong>Verified WhatsApp:</strong> <span id="d-otpVerifiedBadge"></span></div>
-                            <div><strong>Applicant Signature / Name:</strong> <span id="d-signName"></span></div>
+                        <div class="doc-footer-note">
+                            <span>Confidential — For Internal Recruitment & Printing</span>
+                            <span>NEW ANURA STORES (Pvt) Ltd · Page 2 of 2</span>
                         </div>
-                    </div>
-
-                    <div class="doc-footer-note">
-                        <span>Confidential — For Internal Recruitment & Printing</span>
-                        <span>NEW ANURA STORES (Pvt) Ltd · Page 2 of 2</span>
-                    </div>
-                </article>
+                    </article>
+                </div>
             </div>
         </div>
     </main>
@@ -439,6 +629,8 @@
         });
 
         let isOtpVerified = false;
+        let currentRefNo = "NAS-000000";
+        let currentApplicantName = "Applicant";
 
         const sendOtpBtn = document.getElementById('send-otp-btn');
         const verifyOtpBtn = document.getElementById('verify-otp-btn');
@@ -559,6 +751,9 @@
                 refereeInfo: document.getElementById('refereeInfo').value.trim() || "—"
             };
 
+            currentRefNo = payload.refNo;
+            currentApplicantName = payload.fullName.replace(/[^a-zA-Z0-9]/g, "_");
+
             document.getElementById('doc-ref-1').textContent = payload.refNo;
             document.getElementById('doc-ref-2').textContent = payload.refNo;
             document.getElementById('doc-date-1').textContent = payload.submittedAt;
@@ -600,6 +795,32 @@
             printableWrap.style.display = "block";
             stepBadge.textContent = "Completed · 2-Page Document Ready";
             window.scrollTo({ top: 140, behavior: 'smooth' });
+        });
+
+        // Direct PDF Download Function
+        document.getElementById('download-pdf-btn').addEventListener('click', function () {
+            const btn = this;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Generating PDF...`;
+
+            const element = document.getElementById('pdf-export-area');
+            const opt = {
+                margin: [8, 8, 8, 8],
+                filename: `New_Anura_Stores_Application_${currentRefNo}_${currentApplicantName}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(element).save().then(function () {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fas fa-file-pdf"></i> Download PDF (2 Pages)`;
+            }).catch(function () {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fas fa-file-pdf"></i> Download PDF (2 Pages)`;
+                alert("PDF download failed. Please use the Print Application button and select 'Save as PDF'.");
+            });
         });
 
         document.getElementById('edit-app-btn').addEventListener('click', function () {
