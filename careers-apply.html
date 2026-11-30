@@ -17,6 +17,21 @@
         .app-page { display: none; }
         .app-page.active-page { display: block; }
 
+        /* Optional File Upload Styling */
+        .file-hint {
+            display: block;
+            font-size: 0.78rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        .file-chosen-name {
+            display: block;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: #15803d;
+            font-weight: 600;
+        }
+
         /* Document Preview & Print Styling */
         .printable-wrap {
             margin-top: 20px;
@@ -70,7 +85,7 @@
             width: 100%;
             max-width: 800px;
             margin: 0 auto 24px auto;
-            padding: 36px 40px;
+            padding: 34px 38px;
             border-radius: 8px;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
             border: 1px solid #d1d5db;
@@ -80,30 +95,47 @@
         .doc-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
+            gap: 16px;
             border-bottom: 2px solid #111827;
             padding-bottom: 14px;
             margin-bottom: 20px;
         }
+        .doc-brand-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .doc-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            padding: 4px;
+            background: #fff;
+            flex-shrink: 0;
+        }
         .doc-brand {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 800;
             color: #111827;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
         .doc-sub {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: #4b5563;
-            margin-top: 4px;
+            margin-top: 3px;
         }
         .doc-meta {
             text-align: right;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: #374151;
-            line-height: 1.5;
+            line-height: 1.55;
+            flex-shrink: 0;
         }
         .doc-section-title {
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 700;
             background: #f3f4f6;
             color: #111827;
@@ -114,12 +146,12 @@
         .doc-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
-            font-size: 0.88rem;
+            margin-bottom: 18px;
+            font-size: 0.86rem;
         }
         .doc-table th, .doc-table td {
             border: 1px solid #d1d5db;
-            padding: 10px 12px;
+            padding: 9px 12px;
             text-align: left;
             vertical-align: top;
         }
@@ -135,33 +167,72 @@
         }
         .doc-multiline {
             white-space: pre-line;
-            min-height: 60px;
+            min-height: 50px;
         }
         .doc-declaration {
             background: #f9fafb;
             border: 1px solid #d1d5db;
             padding: 14px 16px;
             border-radius: 6px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: #374151;
-            margin-top: 16px;
+            margin-top: 14px;
         }
-        .doc-sign-row {
-            display: flex;
-            justify-content: space-between;
+        .doc-verified-line {
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        /* Signature & Date Boxes */
+        .doc-sign-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 18px;
             margin-top: 18px;
-            padding-top: 12px;
-            border-top: 1px dashed #9ca3af;
-            font-size: 0.85rem;
         }
+        .doc-sign-box {
+            border: 1px solid #9ca3af;
+            border-radius: 6px;
+            padding: 10px 14px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 82px;
+        }
+        .doc-sign-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #374151;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .doc-sign-line {
+            border-bottom: 1px dashed #6b7280;
+            margin-top: 26px;
+            padding-bottom: 4px;
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+        .doc-date-value {
+            margin-top: 18px;
+            padding-bottom: 4px;
+            border-bottom: 1px dashed #6b7280;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
         .doc-footer-note {
             display: flex;
             justify-content: space-between;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: #6b7280;
             border-top: 1px solid #e5e7eb;
             padding-top: 10px;
-            margin-top: 24px;
+            margin-top: 22px;
         }
 
         /* Print Rules */
@@ -184,7 +255,7 @@
                 box-shadow: none !important;
                 border: none !important;
                 margin: 0 !important;
-                padding: 12mm 15mm !important;
+                padding: 10mm 14mm !important;
                 max-width: 100% !important;
                 page-break-after: always;
                 break-after: page;
@@ -344,7 +415,7 @@
                     <div class="app-section-head">
                         <span class="app-page-tag">PAGE 02 / 02</span>
                         <h2>Role, Qualifications & Experience · තනතුර, සුදුසුකම් සහ පළපුරුද්ද</h2>
-                        <p>Complete your career details, verify your WhatsApp OTP, and submit your application.</p>
+                        <p>Complete your career details, attach optional documents if available, verify WhatsApp OTP, and submit.</p>
                     </div>
 
                     <div class="form-row">
@@ -396,6 +467,22 @@
                         <div class="form-group">
                             <label for="refereeInfo">Referee (Name & Contact) / නිර්දේශක (නම සහ අංකය)</label>
                             <input type="text" id="refereeInfo" placeholder="Optional">
+                        </div>
+                    </div>
+
+                    <!-- Optional Attachments: CV & Police Report -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cvFileInput">CV / Resume (Optional · අනිවාර්ය නැත)</label>
+                            <input type="file" id="cvFileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                            <span class="file-hint">Attach CV if available (PDF, DOC, DOCX, JPG, PNG · Max 4MB)</span>
+                            <span id="cvFileNameDisplay" class="file-chosen-name"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="policeReportInput">Police Report (Optional · තිබේ නම් පමණි)</label>
+                            <input type="file" id="policeReportInput" accept=".pdf,.jpg,.jpeg,.png">
+                            <span class="file-hint">Attach only if available (PDF, JPG, PNG · Max 4MB)</span>
+                            <span id="policeFileNameDisplay" class="file-chosen-name"></span>
                         </div>
                     </div>
 
@@ -460,9 +547,12 @@
                     <!-- SHEET 1 (PAGE 1 OF DOCUMENT) -->
                     <article class="doc-sheet">
                         <div class="doc-header">
-                            <div>
-                                <div class="doc-brand">NEW ANURA STORES (PVT) LTD</div>
-                                <div class="doc-sub">Mawarala, Matara District, Sri Lanka · Employment Application Form</div>
+                            <div class="doc-brand-left">
+                                <img src="logo.png" alt="NEW ANURA STORES Logo" class="doc-logo" crossorigin="anonymous">
+                                <div>
+                                    <div class="doc-brand">NEW ANURA STORES (PVT) LTD</div>
+                                    <div class="doc-sub">Mawarala, Matara District, Sri Lanka · Employment Application Form</div>
+                                </div>
                             </div>
                             <div class="doc-meta">
                                 <div><strong>Ref:</strong> <span id="doc-ref-1"></span></div>
@@ -495,9 +585,12 @@
                     <!-- SHEET 2 (PAGE 2 OF DOCUMENT) -->
                     <article class="doc-sheet">
                         <div class="doc-header">
-                            <div>
-                                <div class="doc-brand">NEW ANURA STORES (PVT) LTD</div>
-                                <div class="doc-sub">Employment Application Form · Continuation & Declaration</div>
+                            <div class="doc-brand-left">
+                                <img src="logo.png" alt="NEW ANURA STORES Logo" class="doc-logo" crossorigin="anonymous">
+                                <div>
+                                    <div class="doc-brand">NEW ANURA STORES (PVT) LTD</div>
+                                    <div class="doc-sub">Employment Application Form · Continuation & Declaration</div>
+                                </div>
                             </div>
                             <div class="doc-meta">
                                 <div><strong>Ref:</strong> <span id="doc-ref-2"></span></div>
@@ -506,7 +599,7 @@
                             </div>
                         </div>
 
-                        <h3 class="doc-section-title">Part II — Position, Qualifications & Experience</h3>
+                        <h3 class="doc-section-title">Part II — Position, Qualifications, Experience & Attachments</h3>
                         <table class="doc-table">
                             <tbody>
                                 <tr><th>Position Applied</th><td id="d-positionApplied"></td><th>Availability</th><td id="d-availability"></td></tr>
@@ -514,14 +607,26 @@
                                 <tr><th>Skills & Languages</th><td colspan="3" id="d-skillsLanguages"></td></tr>
                                 <tr><th>Work Experience</th><td colspan="3" class="doc-multiline" id="d-workExperience"></td></tr>
                                 <tr><th>Referee Details</th><td colspan="3" id="d-refereeInfo"></td></tr>
+                                <tr><th>CV / Resume</th><td id="d-cvAttachment"></td><th>Police Report</th><td id="d-policeAttachment"></td></tr>
                             </tbody>
                         </table>
 
                         <div class="doc-declaration">
-                            <strong>Applicant Declaration:</strong> I declare that the particulars furnished in this 2-page application are complete and correct.
-                            <div class="doc-sign-row">
-                                <div><strong>Verified WhatsApp:</strong> <span id="d-otpVerifiedBadge"></span></div>
-                                <div><strong>Applicant Signature / Name:</strong> <span id="d-signName"></span></div>
+                            <strong>Applicant Declaration:</strong> I declare that all particulars furnished in this 2-page application are complete and correct to the best of my knowledge.
+                            <div class="doc-verified-line">
+                                <i class="fas fa-check-circle"></i> <span id="d-otpVerifiedBadge"></span>
+                            </div>
+
+                            <!-- Separate Signature & Date Boxes -->
+                            <div class="doc-sign-grid">
+                                <div class="doc-sign-box">
+                                    <div class="doc-sign-label">Applicant Signature</div>
+                                    <div class="doc-sign-line">Signed by: <span id="d-signName"></span></div>
+                                </div>
+                                <div class="doc-sign-box">
+                                    <div class="doc-sign-label">Date</div>
+                                    <div class="doc-date-value" id="d-signDate"></div>
+                                </div>
                             </div>
                         </div>
 
@@ -541,6 +646,7 @@
 
     <script>
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHcmHmSazzjC4c0b4a91ErI5dCipisqRCOS7bN0Vsl2ca4aK9NhvYbA39QIXbBzs7D/exec";
+        const MAX_FILE_SIZE_BYTES = 4 * 1024 * 1024; // 4MB
 
         window.onscroll = function () {
             let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
@@ -627,6 +733,54 @@
             stepBadge.textContent = "Page 1 of 2 · Personal & Contact";
             window.scrollTo({ top: 180, behavior: 'smooth' });
         });
+
+        // Optional File Reader Helper
+        const cvInput = document.getElementById('cvFileInput');
+        const policeInput = document.getElementById('policeReportInput');
+        const cvNameDisp = document.getElementById('cvFileNameDisplay');
+        const policeNameDisp = document.getElementById('policeFileNameDisplay');
+
+        function handleFileSelection(inputEl, displayEl, labelText) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) {
+                displayEl.textContent = "";
+                return;
+            }
+            if (file.size > MAX_FILE_SIZE_BYTES) {
+                alert(`${labelText} file size must be under 4MB.`);
+                inputEl.value = "";
+                displayEl.textContent = "";
+                return;
+            }
+            const sizeKb = (file.size / 1024).toFixed(0);
+            displayEl.textContent = `Attached: ${file.name} (${sizeKb} KB)`;
+        }
+
+        cvInput.addEventListener('change', () => handleFileSelection(cvInput, cvNameDisp, "CV"));
+        policeInput.addEventListener('change', () => handleFileSelection(policeInput, policeNameDisp, "Police Report"));
+
+        function fileToBase64Obj(file) {
+            return new Promise((resolve) => {
+                if (!file) {
+                    resolve(null);
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function () {
+                    const resultStr = String(reader.result || "");
+                    const base64Data = resultStr.includes(",") ? resultStr.split(",")[1] : "";
+                    resolve({
+                        name: file.name,
+                        type: file.type || "application/octet-stream",
+                        base64: base64Data
+                    });
+                };
+                reader.onerror = function () {
+                    resolve({ name: file.name, type: file.type, base64: "" });
+                };
+                reader.readAsDataURL(file);
+            });
+        }
 
         let isOtpVerified = false;
         let currentRefNo = "NAS-000000";
@@ -727,9 +881,15 @@
                 return;
             }
 
+            const nowSL = new Date().toLocaleString("en-GB", { timeZone: "Asia/Colombo" });
+            const dateOnlySL = new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Colombo" });
+
+            const cvObj = await fileToBase64Obj(cvInput.files && cvInput.files[0]);
+            const policeObj = await fileToBase64Obj(policeInput.files && policeInput.files[0]);
+
             const payload = {
                 refNo: "NAS-" + Date.now().toString().slice(-6),
-                submittedAt: new Date().toLocaleString("en-GB", { timeZone: "Asia/Colombo" }),
+                submittedAt: nowSL,
                 fullName: document.getElementById('fullName').value.trim(),
                 nicNo: document.getElementById('nicNo').value.trim(),
                 dob: document.getElementById('dob').value,
@@ -748,7 +908,11 @@
                 expectedSalary: document.getElementById('expectedSalary').value.trim() || "Negotiable",
                 workExperience: document.getElementById('workExperience').value.trim(),
                 skillsLanguages: document.getElementById('skillsLanguages').value.trim(),
-                refereeInfo: document.getElementById('refereeInfo').value.trim() || "—"
+                refereeInfo: document.getElementById('refereeInfo').value.trim() || "—",
+                cvFileName: cvObj ? cvObj.name : "Not Attached",
+                policeReportFileName: policeObj ? policeObj.name : "Not Attached",
+                cvAttachment: cvObj,
+                policeReportAttachment: policeObj
             };
 
             currentRefNo = payload.refNo;
@@ -778,8 +942,11 @@
             document.getElementById('d-skillsLanguages').textContent = payload.skillsLanguages;
             document.getElementById('d-workExperience').textContent = payload.workExperience;
             document.getElementById('d-refereeInfo').textContent = payload.refereeInfo;
-            document.getElementById('d-otpVerifiedBadge').textContent = `Verified (${payload.whatsappNo})`;
+            document.getElementById('d-cvAttachment').textContent = payload.cvFileName;
+            document.getElementById('d-policeAttachment').textContent = payload.policeReportFileName;
+            document.getElementById('d-otpVerifiedBadge').textContent = `WhatsApp OTP Verified (${payload.whatsappNo})`;
             document.getElementById('d-signName').textContent = payload.fullName;
+            document.getElementById('d-signDate').textContent = dateOnlySL;
 
             try {
                 await fetch(APPS_SCRIPT_URL, {
@@ -808,7 +975,7 @@
                 margin: [8, 8, 8, 8],
                 filename: `New_Anura_Stores_Application_${currentRefNo}_${currentApplicantName}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true },
+                html2canvas: { scale: 2, useCORS: true, allowTaint: true },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
                 pagebreak: { mode: ['css', 'legacy'] }
             };
